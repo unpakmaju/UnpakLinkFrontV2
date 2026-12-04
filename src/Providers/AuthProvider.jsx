@@ -114,10 +114,8 @@ export function AuthProvider({ children }) {
       params.append("t", Date.now().toString());
     }
 
-    const avatarApi =
-      import.meta.env.VITE_AVATAR_API ||
-      "https://api-gadmin.unpak.ac.id/api/avatar";
-    return `${avatarApi}?${params.toString()}`;
+    const base = BASEAPI || "https://unpak.link/api";
+    return `${base}/avatar?${params.toString()}`;
   };
 
 
